@@ -27,7 +27,7 @@ const TodoModel = mongoose.model('Todo', TodoSchema);
 
 // API Routes
 // 1. Health Check
-app.get('/health', (req, res) => {
+app.get('/api/health', (req, res) => {
     res.json({ status: "ok" });
 });
 
