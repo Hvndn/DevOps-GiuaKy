@@ -67,7 +67,17 @@ app.put('/api/todos/:id', async (req, res) => {
     }
 });
 
-// 5. DELETE Todo
+// 5. DELETE All Completed Todos
+app.delete('/api/todos/clear-completed', async (req, res) => {
+    try {
+        const result = await TodoModel.deleteMany({ completed: true });
+        res.json({ message: `Đã dọn dẹp ${result.deletedCount} nhiệm vụ hoàn thành` });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// 6. DELETE Single Todo
 app.delete('/api/todos/:id', async (req, res) => {
     try {
         await TodoModel.findByIdAndDelete(req.params.id);
