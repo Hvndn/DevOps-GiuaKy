@@ -46,11 +46,19 @@ body {
   border-bottom: 1px solid var(--glass-border);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 2rem;
+  justify-content: center; /* Center the top bar content wrapper */
+  padding: 0 1rem;
   position: sticky;
   top: 0;
   z-index: 1000;
+}
+
+.top-bar-content {
+  max-width: 1100px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 3rem; /* Push links closer to logo */
 }
 
 .brand {
@@ -91,7 +99,7 @@ body {
 
 /* Main Dashboard Content */
 .dashboard-container {
-  max-width: 1400px;
+  max-width: 1100px;
   width: 100%;
   margin: 0 auto;
   padding: 2rem;
@@ -439,10 +447,50 @@ input[type="text"]:focus, select:focus {
   border-top: 1px solid var(--glass-border);
 }
 
-/* Profile Card */
-.profile-card {
-  max-width: 600px;
-  margin: 0 auto;
+/* Tech Badges */
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2rem;
+  justify-content: center;
+}
+
+.tech-badge {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s;
+}
+
+.tech-badge:hover {
+  background: var(--glass-border);
+  transform: translateY(-3px);
+  border-color: var(--accent-color);
+}
+
+.tech-badge svg {
+  color: var(--accent-color);
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, var(--accent-color), #3b82f6);
+  border-radius: 50%;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 900;
+  box-shadow: 0 0 20px var(--accent-glow);
 }
 
 /* Mobile Responsive */

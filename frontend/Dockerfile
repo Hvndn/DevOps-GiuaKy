@@ -1,11 +1,11 @@
 # Stage 1: Build React App
-FROM node:18-alpine as build
+FROM node:18-alpine AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm install
 COPY . .
 # Tạo tệp .env tạm để build đúng URL
-RUN echo "VITE_API_URL=http://localhost:5000/api/data" > .env
+RUN echo "VITE_API_URL=http://localhost:5000/api/todos" > .env
 RUN npm run build
 
 # Stage 2: Serve with Nginx

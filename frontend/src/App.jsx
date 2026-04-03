@@ -115,21 +115,23 @@ function App() {
     <div className="app-wrapper">
       {/* Top Bar Section */}
       <header className="top-bar">
-        <div className="brand">
-          <div className="text-logo">TODOLIST</div>
+        <div className="top-bar-content">
+          <div className="brand">
+            <div className="text-logo">TODOLIST</div>
+          </div>
+          <nav className="nav-links">
+            <a 
+              href="#" 
+              className={`nav-link ${currentPage === 'home' ? 'active' : ''}`}
+              onClick={() => setCurrentPage('home')}
+            >Trang chủ</a>
+            <a 
+              href="#" 
+              className={`nav-link ${currentPage === 'about' ? 'active' : ''}`}
+              onClick={() => setCurrentPage('about')}
+            >Giới thiệu</a>
+          </nav>
         </div>
-        <nav className="nav-links">
-          <a 
-            href="#" 
-            className={`nav-link ${currentPage === 'home' ? 'active' : ''}`}
-            onClick={() => setCurrentPage('home')}
-          >Trang chủ</a>
-          <a 
-            href="#" 
-            className={`nav-link ${currentPage === 'about' ? 'active' : ''}`}
-            onClick={() => setCurrentPage('about')}
-          >Giới thiệu</a>
-        </nav>
       </header>
 
       {/* Main Dashboard Content */}
@@ -217,7 +219,7 @@ function App() {
                 <div className="todo-list">
                   {filteredTodos.length === 0 ? (
                     <div className="empty-state">
-                      <svg width="60" height="60" fill="none" stroke="rgba(255,255,255,0.1)" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+                      <svg width="60" height="60" fill="none" stroke="rgba(255,255,255,0.1)" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 002-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
                       <p style={{marginTop: '1rem'}}>Danh sách trống</p>
                     </div>
                   ) : (
@@ -266,24 +268,53 @@ function App() {
             </div>
           </>
         ) : (
-          <section className="profile-card stat-card" style={{maxWidth: '600px', margin: '4rem auto', display: 'block', padding: '3rem', borderLeft: 'none'}}>
-            <h2 style={{textAlign: 'center', marginBottom: '2rem', background: 'linear-gradient(to right, #a78bfa, #60a5fa)', WebkitBackgroundClip: 'text', color: 'transparent'}}>HỒ VĂN ĐIỀN</h2>
-            <div style={{display: 'flex', flexDirection: 'column', gap: '1.5rem'}}>
-              <div style={{display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--glass-border)', paddingBottom: '0.5rem'}}>
-                <span style={{color: 'var(--text-secondary)'}}>Mã số sinh viên:</span>
-                <span style={{fontWeight: 700}}>21101912</span>
+          <section className="about-section" style={{maxWidth: '800px', margin: '2rem auto', animation: 'fadeIn 0.6s ease-out'}}>
+            <div className="card" style={{padding: '3rem', textAlign: 'center', borderTop: '4px solid var(--accent-color)'}}>
+              <div className="profile-avatar">HVD</div>
+              <h2 style={{fontSize: '2rem', marginBottom: '0.5rem', background: 'linear-gradient(to right, #a78bfa, #60a5fa)', WebkitBackgroundClip: 'text', color: 'transparent', fontWeight: 900}}>HỒ VĂN ĐIỀN</h2>
+              <p style={{color: 'var(--text-secondary)', marginBottom: '2rem', fontWeight: 500}}>Full-stack Developer & DevOps Enthusiast</p>
+              
+              <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem', textAlign: 'left', marginBottom: '3rem'}}>
+                <div style={{padding: '1rem', background: 'rgba(255,255,255,0.02)', borderRadius: '15px', border: '1px solid var(--glass-border)'}}>
+                  <span style={{display: 'block', fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: '5px'}}>MÃ SINH VIÊN</span>
+                  <span style={{fontWeight: 700}}>21101912</span>
+                </div>
+                <div style={{padding: '1rem', background: 'rgba(255,255,255,0.02)', borderRadius: '15px', border: '1px solid var(--glass-border)'}}>
+                  <span style={{display: 'block', fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: '5px'}}>CHUYÊN NGÀNH</span>
+                  <span style={{fontWeight: 700}}>Công nghệ thông tin</span>
+                </div>
+                <div style={{padding: '1rem', background: 'rgba(255,255,255,0.02)', borderRadius: '15px', border: '1px solid var(--glass-border)'}}>
+                  <span style={{display: 'block', fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: '5px'}}>HỌC PHẦN</span>
+                  <span style={{fontWeight: 700}}>DevOps Mini Project</span>
+                </div>
+                <div style={{padding: '1rem', background: 'rgba(255,255,255,0.02)', borderRadius: '15px', border: '1px solid var(--glass-border)'}}>
+                  <span style={{display: 'block', fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: '5px'}}>EMAIL</span>
+                  <span style={{fontWeight: 700, fontSize: '0.85rem'}}>dienhv.21101912@st.hcmuaf.edu.vn</span>
+                </div>
               </div>
-              <div style={{display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--glass-border)', paddingBottom: '0.5rem'}}>
-                <span style={{color: 'var(--text-secondary)'}}>Chuyên ngành:</span>
-                <span style={{fontWeight: 700}}>Công nghệ thông tin</span>
-              </div>
-              <div style={{display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--glass-border)', paddingBottom: '0.5rem'}}>
-                <span style={{color: 'var(--text-secondary)'}}>Học phần:</span>
-                <span style={{fontWeight: 700}}>DevOps - Final Project</span>
-              </div>
-              <div style={{display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--glass-border)', paddingBottom: '0.5rem'}}>
-                <span style={{color: 'var(--text-secondary)'}}>Email:</span>
-                <span style={{fontWeight: 700}}>dienhv.21101912@st.hcmuaf.edu.vn</span>
+
+              <h3 style={{fontSize: '1.1rem', marginBottom: '1.5rem', color: 'var(--text-primary)'}}>CÔNG NGHỆ SỬ DỤNG</h3>
+              <div className="tech-stack">
+                <div className="tech-badge">
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M13.359 11.75a1.359 1.359 0 1 1-2.718 0 1.359 1.359 0 0 1 2.718 0zm-1.359 3.397c-.751 0-1.359.608-1.359 1.359s.608 1.359 1.359 1.359 1.359-.608 1.359-1.359-.608-1.359-1.359-1.359zM12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 21.818c-5.422 0-9.818-4.396-9.818-9.818S6.578 2.182 12 2.182c5.422 0 9.818 4.396 9.818 9.818S17.422 21.818 12 21.818z"/></svg>
+                  Docker
+                </div>
+                <div className="tech-badge">
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0L10.635 1.365L18.27 9L0 9V11L18.27 11L10.635 18.635L12 20L22 10L12 0Z"/></svg>
+                  React (Vite)
+                </div>
+                <div className="tech-badge">
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L1 7L12 13L23 7L12 1Z"/></svg>
+                  Node.js (Express)
+                </div>
+                <div className="tech-badge">
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+                  MongoDB
+                </div>
+                <div className="tech-badge">
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L1 21H23L12 2Z"/></svg>
+                  Nginx
+                </div>
               </div>
             </div>
           </section>
@@ -291,7 +322,7 @@ function App() {
       </main>
 
       <footer className="footer">
-        <p>&copy; 2026 - DevOps Professional Dashboard | Made with ✨ by God Agent</p>
+        <p>&copy; 2026 - DevOps Project - Student Portfolio Dashboard</p>
       </footer>
     </div>
   );
