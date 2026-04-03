@@ -17,11 +17,13 @@ mongoose.connect(mongoURI, { serverSelectionTimeoutMS: 5000 })
     .catch(err => console.error('❌ MongoDB Connection Error:', err));
 
 // Schema & Model
-const DataSchema = new mongoose.Schema({
-    content: String,
+const TodoSchema = new mongoose.Schema({
+    content: { type: String, required: true },
+    completed: { type: Boolean, default: false },
+    priority: { type: String, enum: ['cao', 'trung-binh', 'thấp'], default: 'trung-binh' },
     timestamp: { type: Date, default: Date.now }
 });
-const DataModel = mongoose.model('Data', DataSchema);
+const TodoModel = mongoose.model('Todo', TodoSchema);
 
 // API Routes
 // 1. Health Check
@@ -29,24 +31,49 @@ app.get('/health', (req, res) => {
     res.json({ status: "ok" });
 });
 
-// 2. GET Data
-app.get('/api/data', async (req, res) => {
+// 2. GET All Todos
+app.get('/api/todos', async (req, res) => {
     try {
-        const data = await DataModel.find().sort({ timestamp: -1 });
-        res.json(data);
+        const todos = await TodoModel.find().sort({ timestamp: -1 });
+        res.json(todos);
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
 
-// 3. POST Data
-app.post('/api/data', async (req, res) => {
+// 3. POST New Todo
+app.post('/api/todos', async (req, res) => {
     try {
-        const newData = new DataModel({ content: req.body.content });
-        await newData.save();
-        res.status(201).json(newData);
+        const { content, priority } = req.body;
+        const newTodo = new TodoModel({ content, priority });
+        await newTodo.save();
+        res.status(201).json(newTodo);
     } catch (err) {
         res.status(400).json({ error: err.message });
+    }
+});
+
+// 4. PUT Update Todo (Toggle status, edit content or priority)
+app.put('/api/todos/:id', async (req, res) => {
+    try {
+        const updatedTodo = await TodoModel.findByIdAndUpdate(
+            req.params.id, 
+            req.body, 
+            { new: true }
+        );
+        res.json(updatedTodo);
+    } catch (err) {
+        res.status(400).json({ error: err.message });
+    }
+});
+
+// 5. DELETE Todo
+app.delete('/api/todos/:id', async (req, res) => {
+    try {
+        await TodoModel.findByIdAndDelete(req.params.id);
+        res.json({ message: "Đã xóa nhiệm vụ thành công" });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
     }
 });
 
