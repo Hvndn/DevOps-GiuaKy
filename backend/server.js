@@ -12,7 +12,7 @@ app.use(express.json());
 
 // MongoDB Connection
 const mongoURI = process.env.DB_URL || 'mongodb://localhost:27017/devopsdb';
-mongoose.connect(mongoURI, { useNewUrlParser: true, useUnifiedTopology: true })
+mongoose.connect(mongoURI, { serverSelectionTimeoutMS: 5000 })
     .then(() => console.log('✅ Connected to MongoDB'))
     .catch(err => console.error('❌ MongoDB Connection Error:', err));
 
